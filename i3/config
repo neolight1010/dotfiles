@@ -27,7 +27,7 @@ set $mantle #181825
 set $crust #11111b
 
 # target                 title     bg    text   indicator  border
-client.focused           $lavender $base $text  $rosewater $lavender
+client.focused           $lavender $base $text  $rosewater $red
 client.focused_inactive  $overlay0 $base $text  $rosewater $overlay0
 client.unfocused         $overlay0 $base $text  $rosewater $overlay0
 client.urgent            $peach    $base $peach $overlay0  $peach
@@ -230,7 +230,7 @@ bindsym XF86AudioNext exec --no-startup-id playerctl next
 bindsym XF86AudioPrev exec --no-startup-id playerctl previous
 
 bindsym $mod+shift+semicolon exec --no-startup-id dm-tool lock
-bindsym $mod+d exec --no-startup-id rofi -show drun
+bindsym $mod+d exec --no-startup-id vicinae toggle
 bindsym $mod+z fullscreen toggle
 bindsym Print exec --no-startup-id flameshot gui
 bindsym $mod+period exec --no-startup-id splatmoji copypaste
@@ -244,9 +244,9 @@ mouse_warping none
 
 # Init execs
 
+exec --no-startup-id vicinae server
 exec --no-startup-id xrandr --output eDP --mode 1280x720 --below HDMI-1-0 --output HDMI-1-0 --mode 1920x1080
 exec --no-startup-id /usr/lib/gsd-xsettings
 exec --no-startup-id nitrogen --restore
 exec --no-startup-id oneko -position +30-20
 exec_always --no-startup-id $HOME/.config/polybar/launch.sh
-
